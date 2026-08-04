@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import RichTextContent from '../shared/RichTextContent';
 import Refetch from '../shared/refetch';
 import { useDynamicSections } from '@/hooks/settings/useDynamicSections';
@@ -8,12 +9,30 @@ import { useDynamicSections } from '@/hooks/settings/useDynamicSections';
 export default function Profile() {
   const { sections, isLoading, isError, refetch } = useDynamicSections();
   const [activeTab, setActiveTab] = useState('');
+  const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
     if (sections.length > 0 && !activeTab) {
       setActiveTab(sections[0].config.id);
     }
   }, [sections, activeTab]);
+
+  // Autoplay Carousel dengan Interval 6 Detik & Auto Pause saat hover / touch / focus
+  useEffect(() => {
+    if (sections.length <= 1 || isPaused || !activeTab) return;
+
+    const interval = setInterval(() => {
+      const currentIndex = sections.findIndex((s) => s.config.id === activeTab);
+      const nextIndex = (currentIndex + 1) % sections.length;
+      setActiveTab(sections[nextIndex].config.id);
+    }, 6000);
+
+    return () => clearInterval(interval);
+  }, [sections, activeTab, isPaused]);
+
+  const handleTouchEnd = () => {
+    setTimeout(() => setIsPaused(false), 2000);
+  };
 
   // Loading skeleton
   if (isLoading) {
@@ -59,9 +78,20 @@ export default function Profile() {
   }
 
   const activeSection = sections.find((s) => s.config.id === activeTab) || sections[0];
+  const rawContent = activeSection?.content?.trim() || '';
+  const cleanText = rawContent.replace(/<[^>]*>/g, '').trim();
+  const hasContent = cleanText.length > 0 || /<img|<iframe|<video/i.test(rawContent);
 
   return (
-    <section className="relative w-full">
+    <section
+      className="relative w-full select-none"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={() => setIsPaused(true)}
+      onTouchEnd={handleTouchEnd}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+    >
       {/* Responsive Tab Bar */}
       <div className="flex justify-center mb-6">
         <div
@@ -86,15 +116,30 @@ export default function Profile() {
 
       {/* Content Canvas */}
       <div
-        className=" min-h-[400px] border-gray-100"
+        className="min-h-[350px] sm:min-h-[400px] border-gray-100"
         style={{ WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', msOverflowStyle: 'none' }}
       >
-        <div className="">
-          <RichTextContent
-            content={activeSection?.content || ''}
-            className="max-w-none"
-          />
-        </div>
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            initial={{ opacity: 0, y: 6 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+            className="w-full min-h-[350px] sm:min-h-[400px] flex flex-col"
+          >
+            {hasContent ? (
+              <RichTextContent
+                content={rawContent}
+                className="max-w-none"
+              />
+            ) : (
+              <div className="w-full flex-1 flex items-center justify-center min-h-[260px] sm:min-h-[320px] text-gray-400 dark:text-gray-400 text-sm font-medium italic border border-dashed border-gray-200 dark:border-gray-700 rounded-xl bg-gray-50/50 dark:bg-gray-800/30 p-6 text-center select-none">
+                Informasi tidak tersedia.
+              </div>
+            )}
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   );
