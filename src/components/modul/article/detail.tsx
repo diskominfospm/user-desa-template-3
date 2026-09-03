@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import RichTextContent from "@/components/shared/RichTextContent"
 import Image from "next/image"
@@ -8,6 +8,7 @@ import { ArticleData } from "@/services/controlers/article/type"
 import { useState } from "react"
 import { BsEye } from "react-icons/bs"
 import { BiCalendar } from "react-icons/bi"
+import { truncateWords } from "@/lib/utils"
 
 export default function ArticleDetailClient({ initialData }: {  initialData: ArticleData }) {
 
@@ -15,6 +16,8 @@ export default function ArticleDetailClient({ initialData }: {  initialData: Art
 
 
   const article = initialData;
+  const rawCategory = article?.category?.name || "Berita";
+  const categoryText = truncateWords(rawCategory, 2);
   
   const handleRefresh = () => {
     setShouldFetch(true);
@@ -63,18 +66,22 @@ export default function ArticleDetailClient({ initialData }: {  initialData: Art
         </div>
       ) : (
         <div className="flex flex-col pr-3 my-2 gap-y-1 min-h-screen bg-white">
-          <span className="self-start align-baseline text-base font-semibold text-[#929AAB] ">
+          <span className="self-start align-baseline text-base font-semibold text-[#929AAB]">
             {article?.category?.name}
           </span>
           <h5 className="text-3xl md:text-4xl text-start font-bold tracking-tight text-gray-900 dark:text-white mb-2">
             {article?.title}
           </h5>
-          <div className="flex flex-row justify-start items-center gap-1 mb-4">
-            <BiCalendar className="h-4 w-4 mr-1" />
-            <span>{article?.published_at}</span>
-            <span className="mx-2">|</span>
-            <BsEye className="h-4 w-4 mr-1" />
-            <span>{article?.views}</span>
+          <div className="flex flex-wrap items-center gap-2 mb-4 text-xs text-gray-500 min-w-0">
+            <div className="flex items-center gap-1 shrink-0">
+              <BiCalendar className="h-4 w-4 text-gray-400 shrink-0" />
+              <span>{article?.published_at}</span>
+            </div>
+            <span className="text-gray-300 select-none shrink-0">|</span>
+            <div className="flex items-center gap-1 shrink-0">
+              <BsEye className="h-4 w-4 text-gray-400 shrink-0" />
+              <span>{article?.views}</span>
+            </div>
           </div>
           <div className="relative w-full group mb-6">
             {article?.thumbnail && (

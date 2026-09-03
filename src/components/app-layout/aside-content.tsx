@@ -6,6 +6,7 @@ import Image from "next/image";
 import Infografis from "../section/infografis";
 import Link from "next/link";
 import Refetch from "../shared/refetch";
+import { truncateWords } from "@/lib/utils";
 
 export default function AsideContent({
   children,
@@ -40,14 +41,12 @@ export default function AsideContent({
                 articles.pages[0]?.data.length === 0) &&
                 isFetching) ? (
                 Array.from({ length: 4 }).map((_, index) => (
-                  <li key={index} className="flex animate-pulse">
-                    <div className="mr-3 min-w-32 relative group mb-3">
-                      <div className="w-40 md:w-30 rounded-sm shadow-lg bg-gray-200 h-20"></div>
-                      <div className="absolute w-40 md:w-30 inset-0 rounded-2xl bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out" />
-                    </div>
-                    <div className="flex flex-col gap-2">
-                      <div className="h-4 w-32 bg-gray-200 rounded"></div>
-                      <div className="h-4 w-40 bg-gray-200 rounded"></div>
+                  <li key={index} className="flex items-center gap-3 animate-pulse">
+                    <div className="flex-shrink-0 w-24 h-20 sm:w-28 sm:h-20 rounded-lg bg-gray-200" />
+                    <div className="flex-1 flex flex-col gap-2 justify-center min-w-0">
+                      <div className="h-3 w-3/4 bg-gray-200 rounded" />
+                      <div className="h-3.5 w-full bg-gray-200 rounded" />
+                      <div className="h-3.5 w-2/3 bg-gray-200 rounded" />
                     </div>
                   </li>
                 ))
@@ -66,40 +65,40 @@ export default function AsideContent({
                   <Refetch refetch={refetch} />
                 </div>
               ) : (
-                articles?.pages[0].data.map((article) => (
-                  <Link key={article.id} href={`/article/${article.slug}`}>
-                    <li className="flex mb-2 items-center">
-                      <div className="mr-3 max-w-40 min-w-40 md:max-w-32 md:min-w-28 lg:max-w-28 lg:min-w-32 w-full relative group">
-                        <Image
-                          className="object-cover object-center w-full h-full rounded-sm shadow-lg"
-                          src={article.thumbnail || ""}
-                          alt="Article Thumbnail"
-                          width={1200}
-                          height={720}
-                          priority
-                          style={{
-                            aspectRatio: "16/9", 
-                          }}
-                        />
-                        <div className="absolute w-full inset-0 rounded-sm bg-gradient-to-t from-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 ease-in-out" />
-                      </div>
-                      <div className="flex flex-col justify-between">
-                        <div className="flex flex-row gap-x-2">
-                             <div className="text-sm text-blue-500">
-                              {article.category.name}
-                            </div>
-                            <div className="text-sm text-gray-500">
-                              {article.published_at}
-                            </div>
+                articles?.pages[0].data.map((article) => {
+                  const rawCategory = article.category?.name || "Berita";
+                  const categoryText = truncateWords(rawCategory, 2);
+
+                  return (
+                    <Link key={article.id} href={`/article/${article.slug}`}>
+                      <li className="flex items-center gap-3 group my-2 p-1.5 rounded-lg hover:bg-gray-50 transition-colors">
+                        <div className="relative flex-shrink-0 w-24 h-20 sm:w-28 sm:h-20 overflow-hidden rounded-lg shadow-sm border border-gray-100 group">
+                          <Image
+                            className="object-cover w-full h-full transform group-hover:scale-105 transition-transform duration-300"
+                            src={article.thumbnail || "/placeholder.svg"}
+                            alt={article.title}
+                            fill
+                            sizes="112px"
+                          />
                         </div>
-                       
-                        <h5 className="text-md font-semibold hover:text-blue-500 line-clamp-3 md:line-clamp-2">
-                          {article.title}
-                        </h5>
-                      </div>
-                    </li>
-                  </Link>
-                ))
+                        <div className="flex flex-col justify-center flex-1 min-w-0 gap-1">
+                          <div className="flex flex-wrap items-center text-xs gap-x-2 gap-y-0.5 min-w-0">
+                            <span className="font-semibold text-blue-500 text-xs shrink-0" title={rawCategory}>
+                              {categoryText}
+                            </span>
+                            <span className="text-gray-300 select-none shrink-0">•</span>
+                            <span className="text-gray-400 text-xs shrink-0">
+                              {article.published_at}
+                            </span>
+                          </div>
+                          <h5 className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                            {article.title}
+                          </h5>
+                        </div>
+                      </li>
+                    </Link>
+                  );
+                })
               )}
             </ul>
           </div>
