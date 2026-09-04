@@ -57,7 +57,7 @@ export default function EnterpriseCard({
               {published_at}
             </span>
           </div>
-          <h5 className="my-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
+          <h5 title={title} className="my-2 text-xl font-bold tracking-tight text-gray-900 dark:text-white line-clamp-2">
             {title}
           </h5>
           <p className="mb-3 text-sm leading-6 text-gray-600 dark:text-gray-400 line-clamp-3">

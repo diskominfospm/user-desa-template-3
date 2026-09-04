@@ -44,13 +44,14 @@ export function MenuItem({ item, basePath = "", level = 0 }: MenuItemProps) {
         {isClickable ? (
           <Link 
             href={fullPath}
+            title={item.title}
             className={` "w-full block px-4 py-2 text-sm font-medium hover:bg-gray-100 transition-colors",
               ${isActive ? "text-black border-l-2 border-black pl-3" : "text-gray-800"}`}
           >
             {item.title}
           </Link>
         ) : (
-          <div className="px-4 py-2 text-sm font-medium text-gray-500">
+          <div title={item.title} className="px-4 py-2 text-sm font-medium text-gray-500">
             {item.title}
           </div>
         )}
@@ -78,6 +79,7 @@ export function MenuItem({ item, basePath = "", level = 0 }: MenuItemProps) {
           {isClickable ? (
             <Link href={fullPath}>
               <div 
+                title={item.title}
                 className={`flex whitespace-nowrap overflow-hidden max-w-[10rem] dark:text-white
                   "inline-flex items-center px-4 py-2 text-sm font-bold transition-all duration-200",
                   "focus:outline-none",
@@ -91,6 +93,7 @@ export function MenuItem({ item, basePath = "", level = 0 }: MenuItemProps) {
             </Link>
           ) : (
             <MenuButton 
+              title={item.title}
               className={`flex whitespace-nowrap overflow-hidden max-w-[10rem] dark:text-white
                 "inline-flex items-center px-4 py-2 text-sm font-bold transition-all duration-200",
                 "focus:outline-none text-gray-700 hover:border-b-2 hover:border-gray-300 ",

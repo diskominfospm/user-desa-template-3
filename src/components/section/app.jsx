@@ -44,7 +44,7 @@ function ServiceCard({ item, onClick, index = 0, className = "w-full" }) {
       </div>
 
       {/* Title */}
-      <span className="text-[11px] md:text-xs font-semibold text-gray-800 dark:text-gray-200 text-center line-clamp-2 leading-tight max-h-[40px] max-w-[120px]">
+      <span title={item.title} className="text-[11px] md:text-xs font-semibold text-gray-800 dark:text-gray-200 text-center line-clamp-2 leading-tight max-h-[40px] max-w-[120px]">
         {item.title}
       </span>
 
@@ -118,7 +118,7 @@ function MobileBarCard({ item, onClick }) {
           <IconComponent className="w-4 h-4 text-[#393E46]" />
         )}
       </div>
-      <span className="text-[10px] text-gray-700 text-center line-clamp-1 leading-tight font-medium max-w-[64px]">
+      <span title={item.title} className="text-[10px] text-gray-700 text-center line-clamp-1 leading-tight font-medium max-w-[64px]">
         {item.title}
       </span>
     </div>
@@ -204,7 +204,7 @@ export default function App() {
               transition={{ duration: 0.4 }}
               className="flex flex-col items-center gap-2"
             >
-              <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-gray-900 dark:text-white line-clamp-2 text-center max-w-3xl">
+              <h2 title={appSetting?.value?.title} className="text-2xl md:text-3xl lg:text-4xl font-bold leading-tight text-gray-900 dark:text-white line-clamp-2 text-center max-w-3xl">
                 {appSetting?.value?.title ?? "[Judul layanan belum diatur]"}
               </h2>
               <p className="text-sm md:text-base lg:text-lg font-medium text-gray-500 dark:text-gray-400 line-clamp-2 text-center max-w-2xl">
@@ -296,7 +296,7 @@ export default function App() {
               })()
             )}
             <div className="min-w-0 flex-1">
-              <span className="text-lg font-bold text-gray-900 dark:text-white line-clamp-1">
+              <span title={selectedService?.title} className="text-lg font-bold text-gray-900 dark:text-white line-clamp-1">
                 {selectedService?.title}
               </span>
               {selectedService?.description && (

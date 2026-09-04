@@ -234,7 +234,7 @@ return (
                                   />
                               </div>
                               <div className="flex flex-col gap-2 px-2 mt-2 w-full h-full text-start items-end"> 
-                                <h5 className="text-lg text-start font-bold w-full mx-2 tracking-tighter text-gray-700 dark:text-white line-clamp-3">{card.title}</h5>
+                                <h5 title={card.title} className="text-lg text-start font-bold w-full mx-2 tracking-tighter text-gray-700 dark:text-white line-clamp-3">{card.title}</h5>
                                 <p className="text-sm text-start font-semibold w-full mx-2 tracking-tighter text-gray-600 dark:text-white line-clamp-3">{card.description}</p>
                               </div>
                           </div>

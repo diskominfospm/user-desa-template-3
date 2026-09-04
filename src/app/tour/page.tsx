@@ -160,7 +160,7 @@ export default function Home() {
 
                       {/* Content */}
                       <div className="absolute inset-0 flex flex-col justify-end p-6 text-white">
-                        <h3 className="text-2xl font-bold mb-2 line-clamp-2 leading-tight group-hover:text-blue-200 transition-colors">
+                        <h3 title={card.title} className="text-2xl font-bold mb-2 line-clamp-2 leading-tight group-hover:text-blue-200 transition-colors">
                           {card.title}
                         </h3>
                         

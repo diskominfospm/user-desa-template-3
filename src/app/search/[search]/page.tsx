@@ -193,7 +193,7 @@ export default function Home({ params }: PageProps) {
                                     >
                                         <div className="flex items-center gap-2">
                                             <TypeBadge type={item.type} />
-                                            <h3 className="font-semibold text-gray-900 dark:text-white text-base line-clamp-1">
+                                            <h3 title={item.title} className="font-semibold text-gray-900 dark:text-white text-base line-clamp-1">
                                                 {item.title}
                                             </h3>
                                         </div>

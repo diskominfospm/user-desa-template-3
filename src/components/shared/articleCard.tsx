@@ -33,7 +33,7 @@ export default function ArticleCard({thumbnail, title, slug, category_name, publ
                     <div className="self-center w-px h-3.5 bg-gray-400 shrink-0"></div>
                     <span className="self-center align-baseline text-xs font-medium text-black dark:text-white shrink-0">{published_at}</span>
                 </div>
-                <h5 className="my-2 leading-5 text-lg font-bold line-clamp-3  tracking-tight text-gray-900 dark:text-white">{title}</h5>
+                <h5 title={title} className="my-2 leading-5 text-lg font-bold line-clamp-3  tracking-tight text-gray-900 dark:text-white">{title}</h5>
                 <p className="mb-3 font-normal text-sm line-clamp-3 leading-5 text-gray-500 lg:text-gray-800 dark:text-gray-400">{description}</p>
             </div>
         </div>

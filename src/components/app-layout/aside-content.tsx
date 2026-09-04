@@ -91,7 +91,7 @@ export default function AsideContent({
                               {article.published_at}
                             </span>
                           </div>
-                          <h5 className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
+                          <h5 title={article.title} className="text-sm font-semibold text-gray-800 hover:text-blue-600 transition-colors line-clamp-2 leading-snug">
                             {article.title}
                           </h5>
                         </div>
