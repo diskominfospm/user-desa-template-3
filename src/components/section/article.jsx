@@ -3,9 +3,10 @@ import SliderCard from '../shared/sliderArticle';
 import Link from 'next/link';
 import useSetting from '@/hooks/settings/useSettings';
 import Refetch from '../shared/refetch';
+import { getEnv } from '@/lib/get-runtime-env';
 
 export default function Article() {
-  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`article-${getEnv('NEXT_PUBLIC_VILLAGE_ID')}`, {});
 
   const backgroundStyle = setting?.value?.imageUrl 
     ? { backgroundImage: `url(${setting.value.imageUrl})` }

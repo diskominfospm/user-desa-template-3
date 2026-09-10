@@ -9,6 +9,7 @@ import Refetch from "@/components/shared/refetch";
 import useSetting from "@/hooks/settings/useSettings";
 import { useRouter } from "next/navigation";
 import useFeatureFlags from "@/hooks/settings/useFeatureFlags";
+import { getEnv } from "@/lib/get-runtime-env";
 
 export default function Home() {
   const router = useRouter();
@@ -21,7 +22,7 @@ export default function Home() {
     isFetching: isSettingFetching,
     refetch: refetchSetting,
     isError: isSettingError,
-  } = useSetting(`tour-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+  } = useSetting(`tour-${getEnv('NEXT_PUBLIC_VILLAGE_ID')}`, {});
   const {
     data,
     isLoading,

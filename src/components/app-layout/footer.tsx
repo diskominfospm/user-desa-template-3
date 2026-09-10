@@ -6,9 +6,10 @@ import sosmedIcons from "../shared/sosmedIcons";
 import useSetting from "@/hooks/settings/useSettings";
 import Refetch from "../shared/refetch";
 import { GoogleMapsEmbed } from "@/components/shared/GoogleMapsEmbed";
+import { getEnv } from "@/lib/get-runtime-env";
 
 const Footer = () => {
-    const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`footer-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+    const { data: setting, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`footer-${getEnv('NEXT_PUBLIC_VILLAGE_ID')}`, {});
 
     const lat = setting?.value?.latitude || setting?.value?.contactUs?.latitude;
     const lng = setting?.value?.longitude || setting?.value?.contactUs?.longitude;

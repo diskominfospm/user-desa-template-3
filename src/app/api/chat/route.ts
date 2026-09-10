@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { getEnv } from '@/lib/get-runtime-env';
 
 export async function POST(req: Request) {
   try {
@@ -12,12 +13,12 @@ export async function POST(req: Request) {
     }
 
     // Tentukan provider yang digunakan (Default: 'ollama')
-    const activeProvider = provider || process.env.NEXT_PUBLIC_CHATBOT_PROVIDER || 'ollama';
+    const activeProvider = provider || getEnv('NEXT_PUBLIC_CHATBOT_PROVIDER', 'ollama');
 
     // 1. PROVIDER: OLLAMA (LOKAL AI - QWEN2.5 dll)
     if (activeProvider === 'ollama' || activeProvider === 'local') {
-      const targetHost = apiHost || process.env.NEXT_PUBLIC_OLLAMA_HOST || 'http://10.10.5.58:11434';
-      const targetModel = model || process.env.NEXT_PUBLIC_OLLAMA_MODEL || 'qwen2.5:7b';
+      const targetHost = apiHost || getEnv('NEXT_PUBLIC_OLLAMA_HOST', 'http://10.10.5.58:11434');
+      const targetModel = model || getEnv('NEXT_PUBLIC_OLLAMA_MODEL', 'qwen2.5:7b');
 
       const ollamaRes = await fetch(`${targetHost.replace(/\/$/, '')}/api/generate`, {
         method: 'POST',
@@ -39,8 +40,8 @@ export async function POST(req: Request) {
 
     // 2. PROVIDER: FLOWISE
     if (activeProvider === 'flowise') {
-      const targetHost = apiHost || process.env.NEXT_PUBLIC_CHATBOT_BASE_URL || 'http://10.10.5.58:3000';
-      const targetId = chatflowId || process.env.NEXT_PUBLIC_CHATBOT_ID;
+      const targetHost = apiHost || getEnv('NEXT_PUBLIC_CHATBOT_BASE_URL', 'http://10.10.5.58:3000');
+      const targetId = chatflowId || getEnv('NEXT_PUBLIC_CHATBOT_ID');
 
       if (!targetId) {
         throw new Error('Chatflow ID Flowise belum dikonfigurasi.');
@@ -62,7 +63,7 @@ export async function POST(req: Request) {
 
     // 3. PROVIDER: OPENAI / OPENAI-COMPATIBLE API (vLLM / LM Studio / LocalAI)
     if (activeProvider === 'openai') {
-      const targetHost = apiHost || process.env.NEXT_PUBLIC_OPENAI_HOST || 'https://api.openai.com';
+      const targetHost = apiHost || getEnv('NEXT_PUBLIC_OPENAI_HOST', 'https://api.openai.com');
       const apiKey = process.env.OPENAI_API_KEY || '';
       const targetModel = model || 'gpt-3.5-turbo';
 
@@ -89,7 +90,7 @@ export async function POST(req: Request) {
 
     // 4. PROVIDER: CUSTOM ENDPOINT
     if (activeProvider === 'custom') {
-      const targetHost = apiHost || process.env.NEXT_PUBLIC_CHATBOT_BASE_URL;
+      const targetHost = apiHost || getEnv('NEXT_PUBLIC_CHATBOT_BASE_URL');
 
       if (!targetHost) {
         throw new Error('Custom API Host belum dikonfigurasi.');

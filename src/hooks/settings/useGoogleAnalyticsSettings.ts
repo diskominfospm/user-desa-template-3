@@ -2,6 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import SettingService from "@/services/controlers/setting/setting.service";
+import { getEnv } from "@/lib/get-runtime-env";
 
 interface GoogleAnalyticsSettingValue {
     id: string;
@@ -17,7 +18,7 @@ interface GoogleAnalyticsSettingData {
 }
 
 function useGoogleAnalyticsSettings() {
-    const villageId = process.env.NEXT_PUBLIC_VILLAGE_ID;
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
 
     const {
         data,
@@ -38,7 +39,7 @@ function useGoogleAnalyticsSettings() {
         return { gaId: null, isLoading: true, isError: false };
     }
 
-    const gaId = settingData?.value?.id ?? process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID ?? '';
+    const gaId = settingData?.value?.id ?? getEnv('NEXT_PUBLIC_GOOGLE_ANALYTICS_ID');
 
     return {
         gaId,

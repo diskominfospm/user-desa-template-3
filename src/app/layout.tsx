@@ -9,6 +9,7 @@ import Script from "next/script";
 import FloatingWeatherButton from "@/components/weather/FloatingWeatherButton";
 
 import GoogleAnalytics from "@/components/shared/GoogleAnalytics";
+import { getEnv } from "@/lib/get-runtime-env";
 
 const geistSans = {
   variable: "--font-geist-sans",
@@ -20,8 +21,9 @@ const geistMono = {
 
 export async function generateMetadata() {
    try {
-    const logoResponse = await SettingService.getSetting (`logo-${process.env.NEXT_PUBLIC_VILLAGE_ID}`)
-    const heroResponse = await SettingService.getSetting (`hero-${process.env.NEXT_PUBLIC_VILLAGE_ID}`)
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
+    const logoResponse = await SettingService.getSetting (`logo-${villageId}`)
+    const heroResponse = await SettingService.getSetting (`hero-${villageId}`)
     return {
       title: logoResponse?.data?.value?.regionEntity || "Pemerintah Kabupaten Muara Enim",
       description: heroResponse?.data?.value?.title + heroResponse?.data?.value?.description || "Pemerintah Kabupaten Muara Enim",
@@ -33,7 +35,7 @@ export async function generateMetadata() {
     }
   } catch {
      return {
-      title: process.env.NEXT_PUBLIC_VILLAGE_NAME || "Pemerintah Kabupaten Muara Enim",
+      title: getEnv('NEXT_PUBLIC_VILLAGE_NAME', 'Pemerintah Kabupaten Muara Enim'),
       description: "Pemerintah Kabupaten Muara Enim",
     }
   }
@@ -45,9 +47,9 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   
-  let gaId = process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS_ID || "";
+  let gaId = getEnv('NEXT_PUBLIC_GOOGLE_ANALYTICS_ID');
   try {
-    const villageId = process.env.NEXT_PUBLIC_VILLAGE_ID;
+    const villageId = getEnv('NEXT_PUBLIC_VILLAGE_ID');
     const response = await SettingService.getSetting(`google-analytics-id-${villageId}`);
     if (response?.data?.value?.id) {
       gaId = response.data.value.id;
@@ -58,6 +60,10 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
+      <head>
+        {/* Runtime env-config.js: menyuntikkan window.__ENV dari Pod/container */}
+        <script src="/env-config.js" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         {/* 2. Kirim gaId sebagai prop ke komponen GoogleAnalytics */}
         <GoogleAnalytics gaId={gaId} />

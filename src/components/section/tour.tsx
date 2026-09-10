@@ -3,9 +3,10 @@ import Link from "next/link";
 import Image from "next/image";
 import useSetting from "@/hooks/settings/useSettings";
 import Refetch from "../shared/refetch";
+import { getEnv } from "@/lib/get-runtime-env";
 
 const Tour = () => {
-    const { data, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`tour-${process.env.NEXT_PUBLIC_VILLAGE_ID}`, {});
+    const { data, isLoading: isSettingLoading, isFetching: isSettingFetching, refetch: refetchSetting, isError: isSettingError } = useSetting(`tour-${getEnv('NEXT_PUBLIC_VILLAGE_ID')}`, {});
   
   return (
     <section className="relative w-full flex justify-center items-center">
